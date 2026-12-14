@@ -202,6 +202,7 @@
 #define STR_SENSOR_SERVO_TEMPERATURE         "SrvT"
 #define STR_SENSOR_SERVO_STATUS              "SrvS"
 #define STR_SENSOR_SPECIAL                   "Spcl"
+#define STR_SENSOR_FORCE                     "Forc"
 
 //
 // HoTT Telemetry sensor names by Hott device

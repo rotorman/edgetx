@@ -79,6 +79,7 @@ const CrossfireSensor crossfireSensors[] = {
   CS(TEMP_ID,        0, STR_SENSOR_TEMP,          UNIT_DEGREE,            1),
   CS(CELLS_ID,       0, STR_SENSOR_CELLS,         UNIT_CELLS,             2),
   CS(VOLT_ARRAY_ID,  0, STR_SENSOR_VOLT,          UNIT_VOLTS,             2),
+  CS(FORCE_ID,       0, STR_SENSOR_FORCE,         UNIT_RAW,               0),
   CS(0,              0, STR_SENSOR_UNKNOWN,       UNIT_RAW,               0),
 };
 // clang-format on
@@ -117,6 +118,8 @@ const CrossfireSensor & getCrossfireSensor(uint8_t id, uint8_t subId)
     return crossfireSensors[CELLS_INDEX];
   else if (id == VOLT_ARRAY_ID)
     return crossfireSensors[VOLT_ARRAY_INDEX];
+  else if (id == FORCE_ID)
+    return crossfireSensors[FORCE_INDEX];    
   else
     return crossfireSensors[UNKNOWN_INDEX];
 }
@@ -397,6 +400,11 @@ void processCrossfireTelemetryFrame(uint8_t module, uint8_t* rxBuffer,
         //TRACE("[XF] Rate: %d, Lag: %d", update_interval, offset);
         getModuleSyncStatus(module).update(update_interval, offset);
       }
+      break;
+
+    case FORCE_ID:
+      processCrossfireTelemetryValue(FORCE_INDEX,
+        getCrossfireTelemetryValue(3, rxBuffer, 2, true));
       break;
 
 #if defined(LUA)
